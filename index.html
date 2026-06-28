@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Pizzacake Industries | Engineering Products, Services, and Resources</title>
+  <meta name="description" content="Pizzacake Industries LLC aims to support both hobbyist and professional customers with a wide range of engineering products, services, and resources. Unique electrical/mechanical design and low volume manufacturing out of Rochester, Minnesota." />
+  <meta name="theme-color" content="#0a0e0a" />
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  <meta property="og:title" content="Pizzacake Industries" />
+  <meta property="og:description" content="Unique electrical/mechanical design and low volume manufacturing for research and R&D." />
+  <meta property="og:type" content="website" />
+  <link rel="stylesheet" href="styles/main.css" />
+</head>
+<body>
+  <a class="skip-link" href="#view-area">Skip to content</a>
+
+  <div class="bench">
+    <div class="scope-device">
+
+      <!-- ============ CRT SCREEN ============ -->
+      <div class="scope-screen">
+        <div class="screen-inner">
+
+          <!-- On-screen display: brand + soft-key menu + status -->
+          <div class="osd" role="banner">
+            <div class="osd-brand">PIZZA<span class="tri">&#9650;</span>CAKE <em>DSO&middot;1</em></div>
+            <nav class="osd-menu" aria-label="Sections">
+              <button class="osd-item" data-view="home" aria-current="page">HOME</button>
+              <button class="osd-item" data-view="services">SERVICES</button>
+              <button class="osd-item" data-view="projects">PROJECTS</button>
+              <button class="osd-item" data-view="fun">FUN</button>
+              <button class="osd-item" data-view="about">ABOUT</button>
+              <button class="osd-item" data-view="contact">CONTACT</button>
+            </nav>
+            <div class="osd-status" aria-hidden="true">
+              <span id="breadcrumb">MENU &#9656; HOME</span>
+            </div>
+          </div>
+
+          <!-- The website itself, rendered "through" the screen -->
+          <div class="view-area" id="view-area" tabindex="-1">
+
+            <section class="view" data-view="home" aria-label="Home">
+              <p class="eyebrow">// engineering contracting &middot; Rochester, MN</p>
+              <h1>We build the <span class="hl">one-off</span> machines research runs on.</h1>
+              <p class="lead">
+                Pizzacake Industries LLC supports both hobbyist and professional customers with a wide
+                range of engineering products, services, and resources. We work on everything from
+                embedded firmware to rugged electromechanical assemblies.
+              </p>
+              <div class="hero-actions">
+                <button class="btn btn-primary" data-goto="services">Explore services</button>
+                <button class="btn btn-ghost" data-goto="contact">Start a project</button>
+              </div>
+              <p class="hero-hint">Turn the <strong>CHANNEL</strong> knob &rarr; (or use the on-screen menu) to tune across the site.</p>
+            </section>
+
+            <section class="view" data-view="services" aria-label="Engineering Services" hidden>
+              <h2>Engineering Services</h2>
+              <p class="panel-sub">
+                Pizzacake Industries specializes in unique electrical/mechanical design and low volume
+                manufacturing. We primarily serve academic and scientific research teams requiring
+                specialized test fixtures or automated machinery, though our expertise applies to
+                commercial R&amp;D as well.
+              </p>
+              <div class="cards two">
+                <article class="card">
+                  <h3>Design Engineering</h3>
+                  <p class="card-lead">We take a hands-on, customer focused approach to design engineering.</p>
+                  <ul class="spec-list">
+                    <li>Collaboration with researchers and customers of varying technical backgrounds</li>
+                    <li>Fully integrated testing devices combining mechanical assemblies with custom or commercial DAQ hardware/software</li>
+                    <li>Test fixtures for orthopedic and medical research</li>
+                    <li>Custom circuit and PCB design</li>
+                    <li>Highly integrated electrical-mechanical designs</li>
+                    <li>Reverse engineering services</li>
+                  </ul>
+                </article>
+                <article class="card">
+                  <h3>Manufacturing</h3>
+                  <p class="card-lead">A significant amount of manufacturing resources and experience for unique manufacturing needs.</p>
+                  <ul class="spec-list">
+                    <li>Rugged, precise electromechanical assemblies</li>
+                    <li>Modification and augmentation of existing products</li>
+                    <li>Assemblies with unique material combinations</li>
+                    <li>Uncommon plastics, precious metals, biological materials, and custom materials</li>
+                    <li>Medium-volume micromachining (sub-millimeter precision)</li>
+                    <li>Miscellaneous specialized projects</li>
+                  </ul>
+                </article>
+              </div>
+              <div class="strip">
+                <p><strong>Prior work</strong> for Mayo Clinic, Hospital for Special Surgery, Texas Tech, and institutions across Sweden, Finland, Taiwan, and China.</p>
+                <a class="btn btn-ghost" href="mailto:engineering@pizzacake.io">engineering@pizzacake.io</a>
+              </div>
+            </section>
+
+            <section class="view view-projects" data-view="projects" aria-label="Prior Work" hidden>
+              <h2>Prior Work</h2>
+              <p class="panel-sub">A selection of delivered builds for research teams and organizations worldwide.</p>
+              <div class="capture-stage" id="capture-stage" aria-live="polite"></div>
+            </section>
+
+            <section class="view" data-view="fun" aria-label="Fun and Open Source" hidden>
+              <h2>Open Source Projects</h2>
+              <p class="panel-sub">What we build in the open, and for fun.</p>
+              <div class="cards two">
+                <article class="card linkcard">
+                  <h3>Pizzacake Altium Library</h3>
+                  <p>All of our open source and even closed source products are developed using the parts from our Pizzacake Altium Library, found in the Pizzacake Git repository. You may use these components for personal projects, or within the requirements of the CERN Open Hardware Licence v1.2.</p>
+                  <a class="btn btn-ghost" href="https://github.com/spberglund/pizzacake" target="_blank" rel="noopener">github.com/spberglund/pizzacake &#8599;</a>
+                </article>
+                <article class="card linkcard">
+                  <h3>BB-8</h3>
+                  <p>We&rsquo;re working on a fully functioning Star Wars BB-8 replica. You can see some of the progress on the hardware from Ryan&rsquo;s Vlog.</p>
+                  <a class="btn btn-ghost" href="https://www.youtube.com/watch?v=cRfGJNoDAtE&amp;list=PLoXnGJF2P-JuO_nN5C_ZZoWNDSGinTSps" target="_blank" rel="noopener">Watch the vlog &#8599;</a>
+                </article>
+              </div>
+            </section>
+
+            <section class="view" data-view="about" aria-label="About and Team" hidden>
+              <h2>About &amp; Team</h2>
+              <p class="panel-sub">A father and son engineering shop with decades of combined experience.</p>
+              <div class="cards two">
+                <article class="card bio">
+                  <span class="trace-pill ch1">CH1</span>
+                  <h3>Spencer Berglund</h3>
+                  <p class="role">Founder, Director of Engineering</p>
+                  <p>10+ years of embedded hardware and firmware engineering experience.</p>
+                  <a class="email" href="mailto:spencer@pizzacake.io">spencer@pizzacake.io</a>
+                </article>
+                <article class="card bio">
+                  <span class="trace-pill ch2">CH2</span>
+                  <h3>Lawrence &ldquo;Larry&rdquo; Berglund</h3>
+                  <p class="role">Mechatronics, Experimental Design, and Fabrication</p>
+                  <p>35 years engineering experience in biomechanics at Mayo Clinic, Rochester MN. Contract work designing and building custom equipment for the past 32 years. 100+ research publications.</p>
+                  <a class="email" href="mailto:larry@pizzacake.io">larry@pizzacake.io</a>
+                </article>
+              </div>
+            </section>
+
+            <section class="view" data-view="contact" aria-label="Contact" hidden>
+              <h2>Contact</h2>
+              <p class="panel-sub">Get in touch about engineering products, services, or a custom build.</p>
+              <div class="contact-grid">
+                <a class="contact-card" href="mailto:info@pizzacake.io">
+                  <span class="contact-k">General</span>
+                  <span class="contact-v">info@pizzacake.io</span>
+                </a>
+                <a class="contact-card" href="mailto:engineering@pizzacake.io">
+                  <span class="contact-k">Engineering</span>
+                  <span class="contact-v">engineering@pizzacake.io</span>
+                </a>
+                <div class="contact-card static">
+                  <span class="contact-k">Located in</span>
+                  <span class="contact-v">Rochester, Minnesota</span>
+                  <span class="contact-note">Two hours south of Minneapolis</span>
+                </div>
+              </div>
+              <p class="copyright">&copy; 2026 Pizzacake Industries LLC. All rights reserved.</p>
+            </section>
+
+          </div>
+
+          <!-- Persistent waveform strip (bottom quarter of the screen) -->
+          <div class="wave-strip">
+            <div class="wave-mode" id="wave-mode">
+              <canvas id="scope-canvas"></canvas>
+              <div class="wave-osd" aria-hidden="true">
+                <span class="tl"><span id="wave-label">COMPOSITE</span></span>
+                <span class="tr" id="td-readout">40.0 ms/div</span>
+                <span class="bl">TRIG&rsquo;D &#9650;</span>
+              </div>
+            </div>
+            <div class="captures-strip" id="captures-strip" hidden>
+              <span class="cap-strip-label">SAVED CAPTURES <em id="capture-counter">MEM 01/18</em></span>
+              <div class="filmstrip" id="filmstrip" role="tablist" aria-label="Saved captures"></div>
+            </div>
+          </div>
+
+        </div>
+        <div class="scanline" aria-hidden="true"></div>
+        <div class="vignette" aria-hidden="true"></div>
+      </div>
+
+      <!-- ============ CONTROL PANEL (right) ============ -->
+      <aside class="controls" aria-label="Oscilloscope controls">
+        <div class="ctl-plate">
+          <span class="plate-line">PIZZACAKE</span>
+          <span class="plate-sub">INDUSTRIES &middot; DSO-1</span>
+        </div>
+
+        <div class="ctl-group">
+          <div class="knob-wrap">
+            <div class="knob-dial">
+              <button class="ch" data-i="0" style="--a:-125deg" aria-pressed="true">HOME</button>
+              <button class="ch" data-i="1" style="--a:-75deg" aria-pressed="false">SERV</button>
+              <button class="ch" data-i="2" style="--a:-25deg" aria-pressed="false">PROJ</button>
+              <button class="ch" data-i="3" style="--a:25deg" aria-pressed="false">FUN</button>
+              <button class="ch" data-i="4" style="--a:75deg" aria-pressed="false">ABOUT</button>
+              <button class="ch" data-i="5" style="--a:125deg" aria-pressed="false">CONT</button>
+              <div id="knob" class="knob" tabindex="0" role="slider"
+                   aria-label="Channel selector, choose a section"
+                   aria-valuemin="0" aria-valuemax="5" aria-valuenow="0" aria-valuetext="HOME">
+                <div id="knob-pointer" class="knob-pointer"></div>
+              </div>
+            </div>
+            <span class="knob-label">CHANNEL</span>
+          </div>
+        </div>
+
+        <div class="ctl-group ctl-run">
+          <button id="run-btn" class="run-btn" aria-pressed="false">&#9632; STOP</button>
+          <span class="control-tag" id="run-tag">SWEEP &middot; RUNNING</span>
+        </div>
+
+        <div class="ctl-group ctl-knobs">
+          <div class="mini-knob">
+            <div class="mk-dot" id="knob-persist" tabindex="0" role="slider"
+                 aria-label="Persistence (seconds)" aria-valuemin="0" aria-valuemax="10" aria-valuenow="1" aria-valuetext="1.0 s">
+              <span class="mk-ind"></span>
+            </div>
+            <span class="mk-label">PERSIST<em id="persist-val">1.0s</em></span>
+          </div>
+          <div class="mini-knob">
+            <div class="mk-dot" id="knob-horiz" tabindex="0" role="slider"
+                 aria-label="Horizontal zoom" aria-valuemin="0.25" aria-valuemax="4" aria-valuenow="1" aria-valuetext="1.0x">
+              <span class="mk-ind"></span>
+            </div>
+            <span class="mk-label">HORIZ<em id="horiz-val">1.0&times;</em></span>
+          </div>
+          <div class="mini-knob">
+            <div class="mk-dot" id="knob-vert" tabindex="0" role="slider"
+                 aria-label="Vertical zoom" aria-valuemin="0.25" aria-valuemax="4" aria-valuenow="1" aria-valuetext="1.0x">
+              <span class="mk-ind"></span>
+            </div>
+            <span class="mk-label">VERT<em id="vert-val">1.0&times;</em></span>
+          </div>
+        </div>
+
+        <div class="ctl-foot" aria-hidden="true">
+          <span class="led"></span> POWER
+        </div>
+      </aside>
+
+    </div>
+  </div>
+
+  <script src="scripts/scope.js"></script>
+  <script src="scripts/captures.js"></script>
+  <script src="scripts/nav.js"></script>
+</body>
+</html>

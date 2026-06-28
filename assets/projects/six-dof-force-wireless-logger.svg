@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect width="320" height="240" fill="#050807"/>
+<g stroke="rgba(54,255,154,0.10)" stroke-width="1"><line x1="40" y1="0" x2="40" y2="240"/><line x1="80" y1="0" x2="80" y2="240"/><line x1="120" y1="0" x2="120" y2="240"/><line x1="160" y1="0" x2="160" y2="240"/><line x1="200" y1="0" x2="200" y2="240"/><line x1="240" y1="0" x2="240" y2="240"/><line x1="280" y1="0" x2="280" y2="240"/><line x1="0" y1="40" x2="320" y2="40"/><line x1="0" y1="80" x2="320" y2="80"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="160" x2="320" y2="160"/><line x1="0" y1="200" x2="320" y2="200"/></g>
+<polyline fill="none" stroke="#36ff9a" stroke-width="1.4" opacity="0.5" points="0,193.6 8,191.8 16,189.9 24,188.0 32,186.0 40,184.1 48,182.2 56,180.4 64,178.7 72,177.1 80,175.7 88,174.5 96,173.5 104,172.7 112,172.1 120,171.7 128,171.6 136,171.7 144,172.1 152,172.7 160,173.5 168,174.6 176,175.8 184,177.3 192,178.8 200,180.5 208,182.3 216,184.2 224,186.2 232,188.1 240,190.0 248,191.9 256,193.8 264,195.5 272,197.1 280,198.5 288,199.7 296,200.8 304,201.6 312,202.3 320,202.7"/>
+<text x="12" y="22" fill="#36ff9a" font-size="12" font-weight="bold" opacity="0.85">REF 09</text>
+<text x="308" y="22" text-anchor="end" fill="#ffb454" font-size="9" opacity="0.7">PIZZACAKE DSO</text>
+<text x="160" y="90" text-anchor="middle" fill="#d8f5e3" font-size="15" font-weight="bold">Six DOF Force</text>
+<text x="160" y="114" text-anchor="middle" fill="#d8f5e3" font-size="15" font-weight="bold">Measurement / Wireless</text>
+<text x="160" y="138" text-anchor="middle" fill="#d8f5e3" font-size="15" font-weight="bold">Data Logger</text>
+<text x="160" y="222" text-anchor="middle" fill="#61786c" font-size="9" letter-spacing="2">SAVED CAPTURE — AWAITING PHOTO</text>
+</svg>

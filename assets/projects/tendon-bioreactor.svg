@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 320 240" width="320" height="240" font-family="ui-monospace,Menlo,Consolas,monospace">
+<rect width="320" height="240" fill="#050807"/>
+<g stroke="rgba(54,255,154,0.10)" stroke-width="1"><line x1="40" y1="0" x2="40" y2="240"/><line x1="80" y1="0" x2="80" y2="240"/><line x1="120" y1="0" x2="120" y2="240"/><line x1="160" y1="0" x2="160" y2="240"/><line x1="200" y1="0" x2="200" y2="240"/><line x1="240" y1="0" x2="240" y2="240"/><line x1="280" y1="0" x2="280" y2="240"/><line x1="0" y1="40" x2="320" y2="40"/><line x1="0" y1="80" x2="320" y2="80"/><line x1="0" y1="120" x2="320" y2="120"/><line x1="0" y1="160" x2="320" y2="160"/><line x1="0" y1="200" x2="320" y2="200"/></g>
+<polyline fill="none" stroke="#36ff9a" stroke-width="1.4" opacity="0.5" points="0,202.7 8,202.8 16,202.7 24,202.4 32,201.8 40,201.0 48,200.0 56,198.7 64,197.3 72,195.8 80,194.1 88,192.3 96,190.4 104,188.5 112,186.5 120,184.6 128,182.7 136,180.9 144,179.2 152,177.5 160,176.1 168,174.8 176,173.7 184,172.9 192,172.2 200,171.8 208,171.6 216,171.7 224,172.0 232,172.5 240,173.3 248,174.3 256,175.5 264,176.9 272,178.4 280,180.1 288,181.9 296,183.7 304,185.6 312,187.6 320,189.5"/>
+<text x="12" y="22" fill="#36ff9a" font-size="12" font-weight="bold" opacity="0.85">REF 14</text>
+<text x="308" y="22" text-anchor="end" fill="#ffb454" font-size="9" opacity="0.7">PIZZACAKE DSO</text>
+<text x="160" y="114" text-anchor="middle" fill="#d8f5e3" font-size="15" font-weight="bold">Tendon Bioreactor</text>
+<text x="160" y="222" text-anchor="middle" fill="#61786c" font-size="9" letter-spacing="2">SAVED CAPTURE — AWAITING PHOTO</text>
+</svg>
