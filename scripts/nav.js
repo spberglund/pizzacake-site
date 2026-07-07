@@ -64,6 +64,8 @@
     // bottom strip: waveform for most channels, saved-captures filmstrip for Projects
     if (waveMode) waveMode.hidden = !!ch.captures;
     if (capturesStrip) capturesStrip.hidden = !ch.captures;
+    // don't burn frames rendering the scope while the filmstrip covers it
+    if (scope) { if (ch.captures) scope.suspend(); else scope.resume(); }
     if (!ch.captures && scope) scope.setWave(ch.wave);
     if (waveLabel && !ch.captures) waveLabel.textContent = ch.wave.toUpperCase();
     if (breadcrumb) breadcrumb.textContent = 'MENU ▸ ' + ch.label;

@@ -16,6 +16,7 @@
   const reduceMotion = () => window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const MAX_HIST = 80;   // cap on stored sweeps regardless of persistence
   const HSPREAD = 4;     // cycles shown at 1x zoom (= 4x the per-channel `cycles` base)
+  const STEP = 2;        // px between sweep samples; 1px doubles the geometry for no visible gain
 
   function hash(n) { return frac(Math.sin(n * 12.9898) * 43758.5453) * 2 - 1; }
   function vnoise(x) {
@@ -118,13 +119,14 @@
       this.canvas.width = Math.round(this.w * dpr);
       this.canvas.height = Math.round(this.h * dpr);
       this.ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      this._grid = null; // cached graticule regenerates at the new size
       this.clearHistory();
       if (!this.running || reduceMotion()) this.drawStatic();
     }
 
-    start() {
-      if (this._raf) return;
-      this.running = true;
+    start() { this.running = true; this._startLoop(); }
+    _startLoop() {
+      if (this._raf || this._suspended) return;
       this._last = 0;
       const loop = (ts) => {
         if (!this._last) this._last = ts;
@@ -137,11 +139,15 @@
     }
     stop() { this.running = false; if (this._raf) { cancelAnimationFrame(this._raf); this._raf = null; } }
     toggle() { if (this.running) this.stop(); else this.start(); return this.running; }
+    // pause rendering while the strip is hidden (e.g. Projects filmstrip) without
+    // touching the user's RUN/STOP intent; resume() honours it
+    suspend() { this._suspended = true; if (this._raf) { cancelAnimationFrame(this._raf); this._raf = null; } }
+    resume() { this._suspended = false; if (this.running) this._startLoop(); }
 
     // compute one sweep -> array (per trace) of flat point arrays [x0,y0,x1,y1,...]
     computeSweep(lively) {
       if (this.i2c) return this.computeI2C(lively);
-      const w = this.w, amp = this.h * 0.30 * this.vZoom, cy = this.h / 2, step = 1;
+      const w = this.w, amp = this.h * 0.30 * this.vZoom, cy = this.h / 2, step = STEP;
       const jitter = lively ? hash(this.sweep * 3.7) * 0.004 : 0;
       return this.traces.map((tr) => {
         const pts = [];
@@ -162,7 +168,7 @@
     // simulated I2C: SCL clock + SDA data (the About text), TRIGGERED on each byte's START,
     // so the byte holds still and the message steps through. Open-drain RC rise + sharp fall.
     computeI2C(lively) {
-      const w = this.w, h = this.h, step = 1;
+      const w = this.w, h = this.h, step = STEP;
       const vis = 14 / this.hZoom;            // ~ one byte frame, with room before/after
       const swing = Math.min(h * 0.22 * this.vZoom, h * 0.26);
       const lead = 0.28 * vis - 0.25;         // place the START (bt = 0.25) at p = 0.28 (the trigger)
@@ -206,19 +212,22 @@
       });
     }
 
-    drawPoly(pts, color, alpha, glow) {
-      const g = this.ctx;
+    drawPoly(g, pts, color, alpha, glow) {
       g.beginPath();
       g.moveTo(pts[0], pts[1]);
       for (let i = 2; i < pts.length; i += 2) g.lineTo(pts[i], pts[i + 1]);
-      g.lineWidth = glow ? 2 : 1.5;
       g.strokeStyle = color;
+      if (glow) {
+        // phosphor bloom as a wide translucent under-stroke; shadowBlur re-blurs
+        // the whole trace every frame and dominates the frame budget
+        g.lineWidth = 6;
+        g.globalAlpha = alpha * 0.22;
+        g.stroke();
+      }
+      g.lineWidth = glow ? 2 : 1.5;
       g.globalAlpha = alpha;
-      g.shadowBlur = glow ? 8 : 0;
-      if (glow) g.shadowColor = color;
       g.stroke();
       g.globalAlpha = 1;
-      g.shadowBlur = 0;
     }
 
     frame(dt) {
@@ -236,6 +245,9 @@
       this._sinceSample += dt;
       if (this.persistence > 0 && this._sinceSample >= interval) { this._sinceSample = 0; this.history.push({ age: 0, polys: live }); }
 
+      // NOTE: trails are restroked directly every frame on purpose. Caching them on
+      // an offscreen canvas and drawImage()-ing it per frame benchmarks ~20x SLOWER
+      // in Chrome when the source canvas mutates between blits.
       this.clearAll();
       this.drawGrid();
       const denom = this.persistence > 0 ? this.persistence : 1e-6;
@@ -243,31 +255,42 @@
         const a = 1 - s.age / denom;
         if (a <= 0) continue;
         const alpha = a * a * 0.8; // ease-out falloff
-        for (let i = 0; i < s.polys.length; i++) this.drawPoly(s.polys[i], this.traces[i].color, alpha, false);
+        for (let i = 0; i < s.polys.length; i++) this.drawPoly(this.ctx, s.polys[i], this.traces[i].color, alpha, false);
       }
-      for (let i = 0; i < live.length; i++) this.drawPoly(live[i], this.traces[i].color, 0.95, true);
+      for (let i = 0; i < live.length; i++) this.drawPoly(this.ctx, live[i], this.traces[i].color, 0.95, true);
     }
 
     drawStatic() {
       this.clearAll();
       this.drawGrid();
       const polys = this.computeSweep(false);
-      for (let i = 0; i < polys.length; i++) this.drawPoly(polys[i], this.traces[i].color, 0.95, true);
+      for (let i = 0; i < polys.length; i++) this.drawPoly(this.ctx, polys[i], this.traces[i].color, 0.95, true);
     }
 
+    // graticule is static per size — build it once offscreen, blit it per frame
     drawGrid() {
-      const { ctx, w, h } = this, cols = this.cols, rows = this.rows;
-      ctx.save();
-      ctx.lineWidth = 1;
-      ctx.strokeStyle = 'rgba(54,255,154,0.10)';
-      for (let i = 0; i <= cols; i++) { const x = Math.round((i / cols) * w) + 0.5; ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
-      for (let i = 0; i <= rows; i++) { const y = Math.round((i / rows) * h) + 0.5; ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
-      ctx.strokeStyle = 'rgba(54,255,154,0.22)';
-      ctx.beginPath();
-      ctx.moveTo(0, Math.round(h / 2) + 0.5); ctx.lineTo(w, Math.round(h / 2) + 0.5);
-      ctx.moveTo(Math.round(w / 2) + 0.5, 0); ctx.lineTo(Math.round(w / 2) + 0.5, h);
-      ctx.stroke();
-      ctx.restore();
+      const dw = this.canvas.width, dh = this.canvas.height;
+      if (!this._grid || this._grid.width !== dw || this._grid.height !== dh) {
+        const { w, h, cols, rows } = this;
+        this._grid = document.createElement('canvas');
+        this._grid.width = dw; this._grid.height = dh;
+        const g = this._grid.getContext('2d');
+        g.setTransform(dw / w, 0, 0, dh / h, 0, 0);
+        g.lineWidth = 1;
+        g.strokeStyle = 'rgba(54,255,154,0.10)';
+        for (let i = 0; i <= cols; i++) { const x = Math.round((i / cols) * w) + 0.5; g.beginPath(); g.moveTo(x, 0); g.lineTo(x, h); g.stroke(); }
+        for (let i = 0; i <= rows; i++) { const y = Math.round((i / rows) * h) + 0.5; g.beginPath(); g.moveTo(0, y); g.lineTo(w, y); g.stroke(); }
+        g.strokeStyle = 'rgba(54,255,154,0.22)';
+        g.beginPath();
+        g.moveTo(0, Math.round(h / 2) + 0.5); g.lineTo(w, Math.round(h / 2) + 0.5);
+        g.moveTo(Math.round(w / 2) + 0.5, 0); g.lineTo(Math.round(w / 2) + 0.5, h);
+        g.stroke();
+      }
+      const c = this.ctx;
+      c.save();
+      c.setTransform(1, 0, 0, 1, 0, 0);
+      c.drawImage(this._grid, 0, 0);
+      c.restore();
     }
   }
 

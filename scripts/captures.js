@@ -41,7 +41,7 @@ window.CAPTURES = [
 
   // image element with automatic .jpg -> .svg placeholder fallback
   function imgTag(c, cls) {
-    return `<img class="${cls}" loading="lazy" alt="${esc(c.title)}"
+    return `<img class="${cls}" loading="lazy" decoding="async" alt="${esc(c.title)}"
       src="assets/projects/${c.img}.jpg"
       onerror="this.onerror=null;this.src='assets/projects/${c.img}.svg'">`;
   }

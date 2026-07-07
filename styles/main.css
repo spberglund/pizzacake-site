@@ -154,11 +154,16 @@ a { color: inherit; }
 
 /* ---- CRT flourishes ---- */
 .scanline {
-  position: absolute; inset: 0; pointer-events: none; mix-blend-mode: overlay; opacity: .5;
+  /* extends 102px (a multiple of the 3px stripe period) above the screen and rolls
+     down via transform, so the animation stays on the compositor — animating
+     background-position repaints the whole screen on the main thread every frame */
+  position: absolute; left: 0; right: 0; top: -102px; bottom: 0;
+  pointer-events: none; mix-blend-mode: overlay; opacity: .5;
   background: repeating-linear-gradient(to bottom, rgba(255,255,255,.05) 0 1px, transparent 1px 3px);
   animation: roll 7s linear infinite;
+  will-change: transform;
 }
-@keyframes roll { from { background-position-y: 0; } to { background-position-y: 100px; } }
+@keyframes roll { from { transform: translateY(0); } to { transform: translateY(102px); } }
 .vignette {
   position: absolute; inset: 0; pointer-events: none; border-radius: 14px;
   box-shadow: inset 0 0 120px rgba(0,0,0,.55);
