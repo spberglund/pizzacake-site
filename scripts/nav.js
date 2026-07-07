@@ -47,8 +47,19 @@
   function setActive(i) {
     i = (i % CHANNELS.length + CHANNELS.length) % CHANNELS.length;
     if (i === active) return;
+    const first = active === -1;
     active = i;
     const ch = CHANNELS[i];
+
+    // keep the URL in sync (replace, not push — knob drags shouldn't spam history)
+    // and record a section "pageview"; count.js counts the landing view itself,
+    // so the initial render is skipped to avoid double-counting
+    if (!first) {
+      if (window.history && history.replaceState) history.replaceState(null, '', '#' + ch.id);
+      if (window.goatcounter && window.goatcounter.count) {
+        window.goatcounter.count({ path: location.pathname + '#' + ch.id, title: ch.label });
+      }
+    }
 
     // swap the visible view + replay the CRT redraw animation
     views.forEach((v) => {
