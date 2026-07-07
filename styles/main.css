@@ -5,6 +5,7 @@
    ============================================================ */
 
 :root {
+  --ui-zoom:   1;
   --bg:        #07090a;
   --chassis:   #15191a;
   --chassis-2: #0d1011;
@@ -51,8 +52,10 @@ a { color: inherit; }
   padding: clamp(8px, 1.5vw, 20px);
 }
 .scope-device {
-  width: min(1600px, 100%);
-  height: min(94vh, 1020px);
+  width: 100%;
+  /* fill the window minus the bench padding on both sides */
+  height: calc(100vh / var(--ui-zoom) - clamp(16px, 3vw, 40px));
+  height: calc(100dvh / var(--ui-zoom) - clamp(16px, 3vw, 40px));
   display: flex; gap: clamp(12px, 1.6vw, 24px);
   padding: clamp(12px, 1.6vw, 22px);
   background: linear-gradient(160deg, var(--chassis), var(--chassis-2));
@@ -98,7 +101,6 @@ a { color: inherit; }
   color: var(--ink); font-size: .98rem; white-space: nowrap;
 }
 .brand-logo { height: 22px; width: auto; filter: drop-shadow(0 0 6px rgba(54,255,154,.25)); }
-.osd-brand .tri { color: var(--amber); font-size: .7em; }
 .osd-brand em { font-style: normal; color: var(--ink-fade); font-size: .72em; letter-spacing: .2em; margin-left: 4px; }
 
 .osd-menu { display: flex; gap: 6px; flex-wrap: wrap; flex: 1 1 auto; }
@@ -258,8 +260,6 @@ a { color: inherit; }
 .hl { color: var(--phos); text-shadow: var(--glow); }
 .lead { font-size: clamp(1rem, 1.4vw, 1.16rem); color: var(--ink-dim); max-width: 42ch; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin: 26px 0 18px; }
-.hero-hint { font-family: var(--mono); font-size: .78rem; color: var(--ink-fade); margin: 0; }
-.hero-hint strong { color: var(--amber); }
 
 .btn {
   display: inline-flex; align-items: center; gap: 8px;
@@ -364,10 +364,20 @@ a.contact-card:hover { transform: translateY(-3px); border-color: rgba(54,255,15
 .capture-meta { font-family: var(--mono); font-size: .92rem; color: var(--amber); margin: 0 0 10px; }
 .capture-note { color: var(--ink-dim); }
 
+/* ============ LARGE / HIGH-DPI SCREENS ============ */
+/* Big monitors leave the UI looking tiny at 100%; approximate the ~125-150%
+   browser-zoom look automatically once the CSS viewport is that wide.
+   Viewport-unit lengths are scaled by zoom too, so anything sized in vh/dvh
+   must divide by --ui-zoom to keep filling the window exactly. */
+@media (min-width: 1700px) { :root { --ui-zoom: 1.25; } }
+@media (min-width: 2100px) { :root { --ui-zoom: 1.5; } }
+body { zoom: var(--ui-zoom); }
+
 /* ============ RESPONSIVE ============ */
 @media (max-width: 920px) {
   .scope-device { flex-direction: column; height: auto; padding: 8px; }
-  .scope-screen { height: 80vh; min-height: 480px; }
+  /* fill the viewport: 100dvh minus bench (6px) + device (8px) padding each side */
+  .scope-screen { height: calc(100vh - 28px); height: calc(100dvh - 28px); min-height: 480px; }
   .controls { display: none; } /* too clunky on mobile; navigate via the on-screen menu */
   .cards.two, .contact-grid, .capture-stage { grid-template-columns: 1fr; }
   .bench { padding: 6px; }
@@ -375,9 +385,11 @@ a.contact-card:hover { transform: translateY(-3px); border-color: rgba(54,255,15
   .osd { padding: 10px 12px; }
   /* shorter waveform strip (60% of desktop) so content gets more of the screen */
   .wave-strip { flex-basis: 14.4%; min-height: 53px; }
+  .osd-status { display: none; } /* breadcrumb is redundant with the menu here */
 }
 @media (max-width: 560px) {
   .bench { padding: 4px; }
+  .scope-screen { height: calc(100vh - 24px); height: calc(100dvh - 24px); }
   .osd-brand em { display: none; }
 }
 
