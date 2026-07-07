@@ -92,6 +92,30 @@ window.CAPTURES = [
     else if (e.key === 'ArrowLeft') { e.preventDefault(); render(selected - 1); thumbs[selected].focus(); }
   });
 
+  // --- mouse wheel steps through captures while the Projects view is showing ---
+  const viewArea = byId('view-area');
+  const projView = document.querySelector('.view-projects');
+  let wheelAccum = 0, wheelHold = 0;
+  function onWheel(e) {
+    if (!projView || projView.hidden) return;
+    // if the view genuinely overflows (small screens), let it scroll normally
+    if (e.currentTarget === viewArea && viewArea.scrollHeight > viewArea.clientHeight + 4) return;
+    e.preventDefault();
+    const now = performance.now();
+    if (now < wheelHold) return; // swallow trackpad momentum after a step
+    const unit = e.deltaMode === 1 ? 33 : e.deltaMode === 2 ? 300 : 1; // lines/pages -> px
+    wheelAccum += (Math.abs(e.deltaY) >= Math.abs(e.deltaX) ? e.deltaY : e.deltaX) * unit;
+    if (Math.abs(wheelAccum) < 40) return; // ~one wheel notch
+    const next = selected + (wheelAccum > 0 ? 1 : -1);
+    wheelAccum = 0;
+    if (next < 0 || next >= data.length) return; // no wrap-around on scroll
+    wheelHold = now + 260;
+    render(next);
+  }
+  if (viewArea) viewArea.addEventListener('wheel', onWheel, { passive: false });
+  const capturesStrip = byId('captures-strip');
+  if (capturesStrip) capturesStrip.addEventListener('wheel', onWheel, { passive: false });
+
   render(0);
 
   // expose for nav.js to step captures (e.g., from on-screen prev/next)
